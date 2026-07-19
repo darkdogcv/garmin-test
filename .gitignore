@@ -1,0 +1,15 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+config/garmin_session.pkl
+
+# Generated data
+data/raw/
+output/
+
+# Logs
+*.log
