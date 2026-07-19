@@ -1,0 +1,29 @@
+from app.parsers.hrv import parse_hrv
+from app.utils.files import latest_file
+from app.database_utils import upsert_daily_summary
+
+
+def save_hrv():
+    hrv_file = latest_file("data/raw/hrv")
+
+    print(f"Using {hrv_file}")
+
+    data = parse_hrv(hrv_file)
+
+    upsert_daily_summary(
+        {
+            "date": data["date"],
+            "hrv_last_night_avg": data["last_night_avg"],
+            "hrv_weekly_avg": data["weekly_avg"],
+            "hrv_last_night_high": data["last_night_high"],
+            "hrv_status": data["status"],
+            "hrv_baseline_low": data["baseline_low"],
+            "hrv_baseline_high": data["baseline_high"],
+        }
+    )
+
+    print("HRV saved.")
+
+
+if __name__ == "__main__":
+    save_hrv()
