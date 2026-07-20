@@ -1,16 +1,15 @@
 from app.parsers.summary import parse_summary
-from app.utils.files import latest_file
+from app.utils.files import iter_files
 from app.database_utils import upsert_daily_summary
 
 
 def save_summary():
-    summary_file = latest_file("data/raw/summary")
+    for summary_file in iter_files("data/raw/summary"):
+        print(f"Using {summary_file}")
 
-    print(f"Using {summary_file}")
+        data = parse_summary(summary_file)
 
-    data = parse_summary(summary_file)
-
-    upsert_daily_summary(data)
+        upsert_daily_summary(data)
 
     print("Summary saved.")
 
