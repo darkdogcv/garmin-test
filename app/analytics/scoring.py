@@ -1,43 +1,39 @@
-def sleep_score(summary):
-    """
-    Returns sleep quality score (0-100).
-    Placeholder implementation.
-    """
-    return 80
+def calculate_score(data):
+    score = 50
+    reasons = []
+
+    if data["sleep_duration"] >= 7 * 3600:
+        score += 15
+        reasons.append("+15 Sleep ≥ 7h")
+    else:
+        reasons.append("0 Sleep < 7h")
+
+    if data["bb_wake"] >= 80:
+        score += 15
+        reasons.append(f"+15 Body Battery {data['bb_wake']}")
+    else:
+        reasons.append(f"0 Body Battery {data['bb_wake']}")
+
+    if data["hrv_status"] == "Balanced":
+        score += 10
+        reasons.append("+10 HRV Balanced")
+    else:
+        reasons.append(f"0 HRV {data['hrv_status']}")
+
+    if data["avg_stress"] < 30:
+        score += 10
+        reasons.append(f"+10 Stress {data['avg_stress']}")
+    else:
+        reasons.append(f"0 Stress {data['avg_stress']}")
+
+    return min(score, 100), reasons
 
 
-def hrv_score(summary):
-    """
-    Returns HRV score (0-100).
-    Placeholder implementation.
-    """
-    return 80
+def recommendation(score):
+    if score >= 80:
+        return "🟢 High quality training"
 
+    if score >= 60:
+        return "🟡 Easy / Zone 2"
 
-def activity_score(summary):
-    """
-    Returns activity score (0-100).
-    Placeholder implementation.
-    """
-    return 80
-
-
-def stress_score(summary):
-    """
-    Returns stress score (0-100).
-    Placeholder implementation.
-    """
-    return 80
-
-
-def recovery_score(scores):
-    """
-    Calculates overall recovery score.
-    """
-
-    return round(
-        scores["sleep_score"] * 0.40 +
-        scores["hrv_score"] * 0.30 +
-        scores["stress_score"] * 0.20 +
-        scores["activity_score"] * 0.10
-    )
+    return "🔴 Recovery day"
