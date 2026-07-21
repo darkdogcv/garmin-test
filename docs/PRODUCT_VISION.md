@@ -1,74 +1,79 @@
 # Product Vision
 
-## Mission
+## Purpose
 
-Help runners make better training decisions every day using their own data.
+Build a coaching platform that helps athletes make better daily training decisions using their own physiological data.
 
-The coach should reduce uncertainty, increase confidence, and make training feel simpler.
+The platform is designed to be trustworthy, explainable, and local-first.
 
----
-
-## Vision
-
-The product answers one question every morning:
-
-> **What should I do today, and why?**
-
-The answer should be short, actionable, and supported by data.
+Artificial Intelligence is used to improve communication with the user, not to replace the coaching system.
 
 ---
 
-## Target User
+## The Problem
 
-Initially, the product is built for its developer.
+Most AI-based coaching applications behave as black boxes.
 
-Once it becomes genuinely useful in daily training, it can be expanded to other runners.
+They generate recommendations without explaining:
 
----
+- why a recommendation was made;
+- which metrics influenced the result;
+- how the conclusion was reached.
 
-## Product Principles
-
-- Simple over complex
-- Useful over impressive
-- Explain every recommendation
-- Never overwhelm the user
-- Build trust through transparency
+This makes it difficult for users to trust the system.
 
 ---
 
-## What This Product Is
+## Our Approach
 
-- A daily AI running coach
-- A decision support system
-- A local-first application
-- A Garmin-first product
+This project follows a different philosophy.
+
+First, build a reliable coaching system based on deterministic rules and measurable data.
+
+Then use AI to explain those decisions in clear, natural language.
+
+The coaching logic must always exist independently of any AI model.
 
 ---
 
-## What This Product Is Not
+## Core Principles
 
-- A replacement for Garmin Connect
-- Another dashboard
-- A chatbot for casual conversation
-- A black-box AI making unexplained decisions
+### Trust Before Intelligence
+
+The system should be trustworthy before it becomes intelligent.
+
+Reliable recommendations are more valuable than impressive AI-generated responses.
+
+### Explainability
+
+Every recommendation should be understandable.
+
+Users should always be able to understand why the system reached a particular conclusion.
+
+### Deterministic Decisions
+
+Given the same input data, the system must always produce the same coaching decision.
+
+### Local-First
+
+User data belongs to the user.
+
+The platform should work locally without depending on cloud services whenever possible.
+
+### Incremental Development
+
+The platform should evolve through small, validated improvements.
+
+Each new feature must build upon a stable foundation.
 
 ---
 
 ## Long-Term Vision
 
-In the future, the coach may support:
+Create a personal coaching platform that continuously improves through better analytics, historical data, and refined coaching rules.
 
-- Additional wearable devices
-- Long-term performance trends
-- Personalized training adaptations
-- Race preparation
-- Injury prevention
-- Nutrition and recovery guidance
-
-These features are intentionally postponed until the Garmin MVP is complete.
+Artificial Intelligence will remain an explanation layer that helps users understand the system, rather than replacing the system itself.
 
 ---
 
-## Success
-
-The product is successful when the user naturally starts every morning by reading the generated report before deciding how to train.
+> **Build a trustworthy coaching system first. Use AI to explain it, not to replace it.**

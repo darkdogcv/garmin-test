@@ -2,152 +2,132 @@
 
 ## Overview
 
-Garmin AI Coach is a local-first AI coaching system for runners.
+This project is a local-first coaching platform that transforms physiological data into actionable daily training recommendations.
 
-The goal is not to build another dashboard, but to build an assistant that can analyze Garmin data and provide one useful recommendation every morning.
+The platform collects data from wearable devices, analyzes recovery and training readiness, produces deterministic coaching decisions, and explains those decisions in natural language.
 
-The project is intentionally developed in small, validated steps.
-
-Current focus is delivering a complete Garmin MVP before adding new features or supporting additional devices.
+The system is designed around transparency, reproducibility, and user trust.
 
 ---
 
-## Current Architecture
+## Scope
+
+The project includes the complete coaching pipeline:
+
+1. Data collection
+2. Data storage
+3. Data analysis
+4. Decision making
+5. Natural language explanation
+6. User-facing reports
+
+Each stage has a clearly defined responsibility and communicates with the next through structured data.
+
+---
+
+## System Flow
 
 ```
-Garmin
-    ↓
-Collector
-    ↓
-PostgreSQL
-    ↓
-Analytics
-    ↓
-Decision Engine
-    ↓
-LLM
-    ↓
-Morning Report
+Wearable Device
+        │
+        ▼
+   Data Collection
+        │
+        ▼
+     Database
+        │
+        ▼
+ Data Processing
+        │
+        ▼
+ Recovery Analytics
+        │
+        ▼
+ Decision Engine
+        │
+        ▼
+ AI Explanation
+        │
+        ▼
+  Morning Report
 ```
 
----
+The Decision Engine is the authoritative source of coaching recommendations.
 
-## Components
-
-### Collector
-
-Responsible for importing Garmin data.
-
-Current responsibility:
-
-- Read Garmin exports
-- Parse activities
-- Save data into PostgreSQL
+The AI layer never replaces the decision-making process. Its responsibility is to explain deterministic decisions in a way that is easy for users to understand.
 
 ---
+
+## Main Components
+
+### Data Collection
+
+Imports physiological and activity data from supported wearable platforms.
 
 ### Database
 
-PostgreSQL is the single source of truth.
-
-Current main table:
-
-- daily_summary
-
-Additional tables will be added only when required.
-
----
+Stores historical measurements, activities, recovery metrics, and computed analytics.
 
 ### Analytics
 
-Analytics transforms raw Garmin data into useful metrics.
+Transforms raw measurements into meaningful recovery and training indicators.
 
-Examples:
+Examples include:
 
-- Recovery Score
+- Heart Rate Variability (HRV)
+- Resting Heart Rate
+- Sleep metrics
 - Training Load
-- Sleep Quality
-- HRV trends
-- Resting HR trends
-
-Analytics produces numbers only.
-
-It never generates recommendations.
-
----
+- Recovery Score
 
 ### Decision Engine
 
-The Decision Engine converts analytics into decisions.
+Applies deterministic coaching rules to produce daily recommendations.
 
-Examples:
+The same input data must always produce the same decision.
 
-- Train hard
-- Easy run
-- Rest day
-- Cross training
+### AI Explanation
 
-Rules are deterministic.
+Converts structured coaching decisions into clear, human-readable explanations.
 
-No LLM is involved.
-
----
-
-### LLM
-
-The language model explains decisions.
-
-Example:
-
-Instead of
-
-> Recovery Score = 81
-
-it produces
-
-> Recovery looks good today. Your HRV recovered overnight and yesterday's load was moderate. A quality workout is appropriate.
-
-The LLM never decides.
-
-It only explains.
-
----
+It does not modify or influence coaching logic.
 
 ### Morning Report
 
-The Morning Report is the first user-facing feature.
+Presents the final recommendation together with the reasoning behind it.
 
-Target output:
-
-- Today's recommendation
-- Recovery explanation
-- Training suggestion
-- Confidence
-- Optional motivational summary
+The Morning Report is the primary user-facing output of the platform.
 
 ---
 
-## Current MVP Scope
+## Design Principles
 
-Supported devices:
+The project is built around several architectural principles.
 
-- Garmin only
+- Separation of responsibilities
+- Deterministic decision making
+- Explainable recommendations
+- Local-first data ownership
+- Modular components
+- Incremental development
 
-Future integrations are intentionally postponed until the Garmin pipeline is complete.
-
----
-
-## Development Principles
-
-- Build small increments
-- Verify every change
-- Keep architecture simple
-- Prefer deterministic logic
-- AI explains, not decides
-- Documentation evolves together with code
+These principles allow individual components to evolve independently while preserving the reliability of the overall system.
 
 ---
 
-## Success Criteria
+## Out of Scope
 
-The MVP is complete when the developer wants to read the generated Morning Report every morning.
+The project is not intended to:
+
+- replace professional medical advice;
+- generate opaque AI-only coaching recommendations;
+- depend on cloud services for core functionality;
+- optimize for social networking or fitness gamification.
+
+---
+
+## Current Focus
+
+The current development priority is building a complete end-to-end coaching pipeline using Garmin data as the initial supported data source.
+
+The architecture is intentionally designed so additional wearable platforms can be integrated without changing the overall coaching model.

@@ -1,5 +1,5 @@
 from app.database import get_connection
-from app.analytics.scoring import calculate_score, recommendation
+from app.decision.engine import evaluate
 
 
 def get_latest_summary():
@@ -27,17 +27,17 @@ def main():
         print("No data.")
         return
 
-    score, reasons = calculate_score(data)
+    decision = evaluate(data)
 
     print("=" * 50)
     print("Morning Coach")
     print("=" * 50)
     print(f"Date: {data['date']}")
-    print(f"Recovery score: {score}/100")
-    print(f"Recommendation: {recommendation(score)}")
+    print(f"Recovery score: {decision.score}/100")
+    print(f"Recommendation: {decision.recommendation}")
 
     print("\nReasons:")
-    for reason in reasons:
+    for reason in decision.reasons:
         print(f" - {reason}")
 
 
