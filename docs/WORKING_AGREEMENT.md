@@ -2,11 +2,13 @@
 
 ## Purpose
 
-This document defines how the project is developed.
+This document defines the project's development process.
 
-Its goal is to ensure consistency, maintainability, and high-quality collaboration between human and AI contributors.
+Its purpose is to ensure consistency, maintainability, and effective collaboration throughout the project's lifetime.
 
-The working agreement is intended to remain stable and should only change when the development process itself evolves.
+This document describes **how work is performed**.
+
+Rules that define **how AI agents behave** belong in `AGENTS.md`.
 
 ---
 
@@ -31,7 +33,7 @@ Each change should be:
 - independently reviewable;
 - easy to revert if necessary.
 
-Large, multi-purpose commits should be avoided.
+Avoid large multi-purpose changes.
 
 ---
 
@@ -43,18 +45,18 @@ Examples include:
 
 - implementing a feature;
 - fixing a bug;
-- refactoring a component;
-- improving documentation.
+- refactoring;
+- documentation updates.
 
-Commits should not mix unrelated changes.
+Do not mix unrelated changes.
 
 ---
 
 ## Documentation Is Part of the Product
 
-Documentation is treated as source code.
+Documentation is part of the product.
 
-Architectural decisions, product vision, and development practices should be documented as they evolve.
+Architectural decisions, product vision, and development practices should evolve together with the software.
 
 Documentation should explain intent rather than implementation details.
 
@@ -64,15 +66,15 @@ Documentation should explain intent rather than implementation details.
 
 Correctness and clarity take priority over optimization.
 
-Performance improvements should never reduce readability or maintainability without clear justification.
+Performance improvements should never reduce maintainability without clear justification.
 
 ---
 
 ## Deterministic Development
 
-Development should preserve the deterministic nature of the platform.
+Development must preserve deterministic coaching decisions.
 
-Features that introduce unpredictable behavior into coaching decisions should be rejected.
+Features introducing unpredictable coaching behavior should not be accepted.
 
 ---
 
@@ -80,106 +82,39 @@ Features that introduce unpredictable behavior into coaching decisions should be
 
 AI is a development assistant.
 
-Its responsibilities include:
+Project ownership, architecture, and final technical decisions remain with the developer.
 
-- generating implementation proposals;
-- reviewing architecture;
-- improving documentation;
-- explaining design trade-offs;
-- assisting with testing and refactoring.
-
-Architectural ownership remains with the project.
+Rules governing AI behavior are defined in `AGENTS.md`.
 
 ---
 
 # Development Workflow
 
-Every completed task follows this order:
+Every logical change follows the same process:
 
-1. Implement.
-2. Test or verify.
-3. Update documentation if required.
-4. Commit to Git.
+1. Complete one logical change.
+2. Verify the result.
+3. Update the documentation that owns the changed information, if necessary.
+4. Commit the change.
 
 Never skip verification.
 
-Repeat this process for every logical change.
-
----
-
-# File Editing
-
-For non-trivial modifications:
-
-- always provide complete file contents;
-- modify one file at a time;
-- verify the result before continuing;
-- avoid partial implementations.
-
-Small changes may be shown as minimal diffs when appropriate.
-
----
-
-# Collaboration Workflow
-
-The default collaboration workflow is:
-
-## Step 1
-
-Open or create the target file.
-
-```bash
-nano filename
-```
-
-## Step 2
-
-Replace the file with the complete contents.
-
-## Step 3
-
-Save the file.
-
-- Ctrl+O
-- Enter
-- Ctrl+X
-
-## Step 4
-
-Verify the result.
-
-Examples:
-
-```bash
-cat filename
-```
-
-or
-
-```bash
-python -m app.coach
-```
-
-## Step 5
-
-Share the verification output.
-
-Do not continue until verification succeeds.
+Do not begin the next logical change until the current one has been verified.
 
 ---
 
 # Documentation Workflow
 
-Documentation follows the same discipline as code.
+Documentation follows the same quality standards as source code.
 
 Each document should:
 
-- have one clear purpose;
-- avoid overlapping responsibilities;
-- remain technology-independent whenever possible;
+- have one clear responsibility;
+- avoid duplicated information;
+- remain technology-independent whenever practical;
 - be reviewed before approval.
 
-Once approved, a document should only change when its subject changes.
+Once approved, documentation should change only when its subject changes.
 
 Style improvements alone are not sufficient reason to rewrite approved documentation.
 
@@ -187,14 +122,15 @@ Style improvements alone are not sufficient reason to rewrite approved documenta
 
 # Communication
 
-Communication should be simple and precise.
+Communication should be simple, precise, and focused.
 
 Default expectations:
 
-- one file at a time;
 - one logical task at a time;
-- avoid ambiguous editing instructions;
-- when in doubt, replace the entire file.
+- one file at a time;
+- verify before continuing.
+
+Communication rules specific to AI agents are defined in `AGENTS.md`.
 
 ---
 

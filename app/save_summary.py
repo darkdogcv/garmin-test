@@ -8,6 +8,9 @@ def save_summary():
         print(f"Using {summary_file}")
 
         data = parse_summary(summary_file)
+        if data is None:
+            print("  Summary unavailable; skipped.")
+            continue
 
         upsert_daily_summary(data)
 

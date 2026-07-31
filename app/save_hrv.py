@@ -8,6 +8,9 @@ def save_hrv():
         print(f"Using {hrv_file}")
 
         data = parse_hrv(hrv_file)
+        if data is None:
+            print("  HRV unavailable; skipped.")
+            continue
 
         upsert_daily_summary(
             {

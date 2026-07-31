@@ -5,6 +5,9 @@ def parse_summary(filename):
     with open(filename, "r") as f:
         data = json.load(f)
 
+    if not data.get("includesWellnessData"):
+        return None
+
     return {
         "date": data["calendarDate"],
         "total_steps": data["totalSteps"],

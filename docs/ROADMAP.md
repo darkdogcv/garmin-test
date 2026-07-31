@@ -10,7 +10,57 @@ Milestones may change as new knowledge is gained, but the overall progression sh
 
 ---
 
-# Phase 1 — Build the Foundation
+## Current Status
+
+The Garmin AI Coach MVP is complete.
+
+The platform currently provides:
+
+- Garmin data collection;
+- local ingestion into PostgreSQL;
+- deterministic Decision Engine;
+- Morning Report generation;
+- Telegram delivery;
+- automatic execution between 06:30 and 08:30;
+- duplicate notification prevention, with one report per day.
+
+---
+
+## Next Milestone — Personalized Daily Coaching
+
+The next milestone evolves the platform from physiological readiness to training-aware coaching. In addition to readiness, recommendations will account for the workout planned for the day.
+
+The weekly training plan should be configurable and remain separate from application logic. A future implementation may use `config/training_plan.yaml` or an equivalent external configuration.
+
+### Current Weekly Plan
+
+| Day | Workout |
+|------|----------|
+| Monday | Strength — Legs |
+| Tuesday | Optional Delts |
+| Wednesday | Speed Run |
+| Thursday | Strength — Upper Body |
+| Friday | Easy Run (Zone 2) |
+| Saturday | Optional Delts |
+| Sunday | Long Run |
+
+The future Decision Engine should evaluate:
+
+- physiological readiness;
+- planned workout.
+
+Possible deterministic outcomes are:
+
+- perform the planned workout;
+- reduce intensity;
+- replace with an easier workout;
+- postpone today's workout.
+
+The AI layer should explain these deterministic outcomes, but must not choose workouts independently.
+
+---
+
+# Phase 1 — Build the Foundation (Completed)
 
 **Objective**
 

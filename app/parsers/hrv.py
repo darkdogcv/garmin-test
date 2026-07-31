@@ -5,7 +5,10 @@ def parse_hrv(file_path):
     with open(file_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    hrv = data["hrvSummary"]
+    hrv = data.get("hrvSummary")
+    if hrv is None:
+        return None
+
     baseline = hrv["baseline"]
 
     return {
